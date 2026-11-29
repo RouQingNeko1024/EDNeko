@@ -15,4 +15,20 @@ object KillAuraRenderAimPointBox : Module("KillAura-RenderAimPointBox", Category
     val aimPointLine by boolean("AimPointLine", true) { renderPointBoxAim }.subjective()
     val aimPointLineColor by color("AimPointLineColor", Color.CYAN) { renderPointBoxAim && aimPointLine }.subjective()
     val aimPointLineWidth by float("AimPointLineWidth", 1f, 0.5f..5f) { renderPointBoxAim && aimPointLine }.subjective()
+
+    // ==================== NekoNoise 调试渲染 ====================
+    val renderNekoNoiseAim by boolean("RenderNekoNoiseAim", false) { true }
+    val nekoNoisePointStyle by choices("NekoNoisePointStyle", arrayOf("Box", "Circle", "Square", "SquareOutline"), "Box") { renderNekoNoiseAim }.subjective()
+    val nekoNoisePointSize by float("NekoNoisePointSize", 0.1f, 0f..0.2F) { renderNekoNoiseAim }.subjective()
+    val drawPointA by boolean("PointA/Enabled", true) { renderNekoNoiseAim }
+    val pointAColor by color("PointA/Color", Color.MAGENTA) { renderNekoNoiseAim && drawPointA }.subjective()
+    val drawPointB by boolean("PointB/Enabled", true) { renderNekoNoiseAim }
+    val pointBColor by color("PointB/Color", Color.YELLOW) { renderNekoNoiseAim && drawPointB }.subjective()
+    val drawPointC by boolean("PointC/Enabled", true) { renderNekoNoiseAim }
+    val pointCColor by color("PointC/Color", Color.GREEN) { renderNekoNoiseAim && drawPointC }.subjective()
+    val drawRotationCurve by boolean("Curve/ShowRotationCurve", true) { renderNekoNoiseAim }.subjective()
+    val rotationCurveColor by color("Curve/RotationCurveColor", Color.CYAN) { renderNekoNoiseAim && drawRotationCurve }.subjective()
+    val drawPredictionCurve by boolean("Curve/ShowPredictionCurve", true) { renderNekoNoiseAim }.subjective()
+    val predictionCurveColor by color("Curve/PredictionCurveColor", Color.ORANGE) { renderNekoNoiseAim && drawPredictionCurve }.subjective()
+    val nekoNoiseCurveWidth by float("Curve/CurveWidth", 1.5f, 0.5f..5f) { renderNekoNoiseAim }.subjective()
 }

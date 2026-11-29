@@ -40,7 +40,27 @@ object Noise3Rotation {
 
     fun process(current: Rotation, config: Noise3Config): Rotation {
         applyConfig(config)
-        return calculator.compute(playerHandle, targetHandle, current, current)
+        val result = calculator.compute(playerHandle, targetHandle, current, current)
+        return amplifyOutput(current, result, config)
+    }
+
+    /** 放大 Noise3 转头幅度，使效果更明显 */
+    private fun amplifyOutput(current: Rotation, result: Rotation, config: Noise3Config): Rotation {
+        val amp = config.amplifyMultiplier
+        if (amp <= 1f) return result
+        val yawDiff = RotationUtils.angleDifference(result.yaw, current.yaw)
+        val pitchDiff = (result.pitch - current.pitch).coerceIn(-90f, 90f)
+        return Rotation(
+            current.yaw + wrapDeg(yawDiff * amp),
+            (current.pitch + pitchDiff * amp).coerceIn(-90f, 90f)
+        )
+    }
+
+    private fun wrapDeg(v: Float): Float {
+        var r = v % 360f
+        if (r >= 180f) r -= 360f
+        if (r < -180f) r += 360f
+        return r
     }
 }
 
@@ -55,4 +75,5 @@ class Noise3Config(owner: Module, val generalApply: () -> Boolean = { true }) : 
     val resyncUpdateDelay by float("ResyncUpdateDelay", 1f, 0f..100f) { generalApply() }
     val removeNoiseChance by float("RemoveNoiseChance", 0f, 0f..100f) { generalApply() }
     val noNoiseRecalcDelay by float("NoNoiseRecalcDelay", 1f, 0f..100f) { generalApply() }
+    val amplifyMultiplier by float("AmplifyMultiplier", 1.5f, 0.1f..5f) { generalApply() }
 }

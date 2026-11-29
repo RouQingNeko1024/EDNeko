@@ -1,0 +1,465 @@
+﻿.\gradlew.bat : D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:3: 错误: 程序包net.augustus.clickgui不存在
+所在位置 行:1 字符: 1
++ .\gradlew.bat compileJava --offline -q 2>&1 | Out-File -Encoding utf8 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\mc\ide\EDNek...tus.clickgui不存在:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+import net.augustus.clickgui.ClickGuiScreen;
+                            ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:4: 错误: 程序包net.augustus.commands不存在
+import net.augustus.commands.CommandManager;
+                            ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:5: 错误: 程序包net.augustus.config不存在
+import net.augustus.config.ConfigManager;
+                          ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:6: 错误: 程序包net.augustus.cosmetics不存在
+import net.augustus.cosmetics.MoreCosmeticsBootstrap;
+                             ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:7: 错误: 程序包net.augustus.discord不存在
+import net.augustus.discord.DiscordRpcManager;
+                           ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:8: 错误: 程序包net.augustus.font不存在
+import net.augustus.font.FontManager;
+                        ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:9: 错误: 找不到符号
+import net.augustus.modules.ModuleRegistry;
+                           ^
+  符号:   类 ModuleRegistry
+  位置: 程序包 net.augustus.modules
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:10: 错误: 程序包net.augustus.modules.misc.helper不存在
+import net.augustus.modules.misc.helper.EventWarmupDummyModule;
+                                       ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:11: 错误: 程序包net.augustus.quests不存在
+import net.augustus.quests.QuestManager;
+                          ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:13: 错误: 找不到符号
+import net.augustus.settings.SettingDescriptionManager;
+                            ^
+  符号:   类 SettingDescriptionManager
+  位置: 程序包 net.augustus.settings
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:14: 错误: 找不到符号
+import net.augustus.settings.SettingManager;
+                            ^
+  符号:   类 SettingManager
+  位置: 程序包 net.augustus.settings
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:15: 错误: 找不到符号
+import net.augustus.settings.SettingNameManager;
+                            ^
+  符号:   类 SettingNameManager
+  位置: 程序包 net.augustus.settings
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:16: 错误: 程序包net.augustus.settings.options不存在
+import net.augustus.settings.options.NotificationCategoryOption;
+                                    ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:17: 错误: 程序包net.augustus.ui.menu不存在
+import net.augustus.ui.menu.ChangeLogLoader;
+                           ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:18: 错误: 程序包net.augustus.ui.menu不存在
+import net.augustus.ui.menu.ClientTabManager;
+                           ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:19: 错误: 程序包net.augustus.ui.notifications不存在
+import net.augustus.ui.notifications.NotificationLevel;
+                                    ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:20: 错误: 程序包net.augustus.ui.notifications不存在
+import net.augustus.ui.notifications.NotificationManager;
+                                    ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:22: 错误: 找不到符号
+import net.augustus.utils.MinotarAvatarCache;
+                         ^
+  符号:   类 MinotarAvatarCache
+  位置: 程序包 net.augustus.utils
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:23: 错误: 找不到符号
+import net.augustus.utils.MouseWheelTracker;
+                         ^
+  符号:   类 MouseWheelTracker
+  位置: 程序包 net.augustus.utils
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:24: 错误: 找不到符号
+import net.augustus.utils.PlayerRotationHandler;
+                         ^
+  符号:   类 PlayerRotationHandler
+  位置: 程序包 net.augustus.utils
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:25: 错误: 找不到符号
+import net.augustus.utils.ProtectorManager;
+                         ^
+  符号:   类 ProtectorManager
+  位置: 程序包 net.augustus.utils
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:26: 错误: 找不到符号
+import net.augustus.utils.SystemTrayNotifier;
+                         ^
+  符号:   类 SystemTrayNotifier
+  位置: 程序包 net.augustus.utils
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:27: 错误: 程序包net.augustus.utils.audio不存在
+import net.augustus.utils.audio.ClientSounds;
+                               ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:28: 错误: 程序包net.augustus.utils.file不存在
+import net.augustus.utils.file.ClientFileUtil;
+                              ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:29: 错误: 程序包net.augustus.utils.file不存在
+import net.augustus.utils.file.ClientPaths;
+                              ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:30: 错误: 程序包net.augustus.utils.network不存在
+import net.augustus.utils.network.ProxyEntry;
+                                 ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:31: 错误: 找不到符号
+import net.augustus.utils.rotation.RotationController;
+                                  ^
+  符号:   类 RotationController
+  位置: 程序包 net.augustus.utils.rotation
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:32: 错误: 找不到符号
+import net.augustus.utils.rotation.YawPitchHelper;
+                                  ^
+  符号:   类 YawPitchHelper
+  位置: 程序包 net.augustus.utils.rotation
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:33: 错误: 程序包net.augustus.utils.shader不存在
+import net.augustus.utils.shader.BackgroundShaderManager;
+                                ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:34: 错误: 程序包net.augustus.vendor不存在
+import net.augustus.vendor.ClientUserProfile;
+                          ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:41: 错误: 找不到符号
+import net.augustus.modules.ModuleManager;
+                           ^
+  符号:   类 ModuleManager
+  位置: 程序包 net.augustus.modules
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:53: 错误: 找不到符号
+   private final ModuleRegistry moduleRegistry;
+                 ^
+  符号:   类 ModuleRegistry
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:54: 错误: 找不到符号
+   private ModuleManager moduleManager;
+           ^
+  符号:   类 ModuleManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:55: 错误: 找不到符号
+   private SettingManager settingManager;
+           ^
+  符号:   类 SettingManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:56: 错误: 找不到符号
+   private CommandManager commandManager;
+           ^
+  符号:   类 CommandManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:57: 错误: 找不到符号
+   private final ClientTabManager clientTabManager;
+                 ^
+  符号:   类 ClientTabManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:58: 错误: 找不到符号
+   private final ChangeLogLoader changeLogLoader;
+                 ^
+  符号:   类 ChangeLogLoader
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:59: 错误: 找不到符号
+   private ClickGuiScreen clickGui;
+           ^
+  符号:   类 ClickGuiScreen
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:60: 错误: 找不到符号
+   private ClientPaths clientPaths;
+           ^
+  符号:   类 ClientPaths
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:61: 错误: 找不到符号
+   private BackgroundShaderManager backgroundShaderManager;
+           ^
+  符号:   类 BackgroundShaderManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:62: 错误: 找不到符号
+   private RotationController rotationController;
+           ^
+  符号:   类 RotationController
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:63: 错误: 找不到符号
+   private SettingDescriptionManager settingDescriptionManager;
+           ^
+  符号:   类 SettingDescriptionManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:64: 错误: 找不到符号
+   private SettingNameManager settingNameManager;
+           ^
+  符号:   类 SettingNameManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:65: 错误: 找不到符号
+   private ConfigManager configManager;
+           ^
+  符号:   类 ConfigManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:66: 错误: 找不到符号
+   private YawPitchHelper yawPitchHelper;
+           ^
+  符号:   类 YawPitchHelper
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:67: 错误: 找不到符号
+   private ProxyEntry proxy;
+           ^
+  符号:   类 ProxyEntry
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:68: 错误: 找不到符号
+   private MouseWheelTracker mouseWheelTracker;
+           ^
+  符号:   类 MouseWheelTracker
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:69: 错误: 找不到符号
+   private final DiscordRpcManager discordRpcManager;
+                 ^
+  符号:   类 DiscordRpcManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:72: 错误: 找不到符号
+   private final ProtectorManager protectorManager;
+                 ^
+  符号:   类 ProtectorManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:73: 错误: 找不到符号
+   private ClientUserProfile userProfile;
+           ^
+  符号:   类 ClientUserProfile
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:74: 错误: 找不到符号
+   private QuestManager questManager;
+           ^
+  符号:   类 QuestManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:75: 错误: 找不到符号
+   private EventWarmupDummyModule eventWarmupDummyModule;
+           ^
+  符号:   类 EventWarmupDummyModule
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:232: 错误: 找不到符号
+   public ModuleManager getModuleManager() {
+          ^
+  符号:   类 ModuleManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:236: 错误: 找不到符号
+   public SettingManager getSettingManager() {
+          ^
+  符号:   类 SettingManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:240: 错误: 找不到符号
+   public CommandManager getCommandManager() {
+          ^
+  符号:   类 CommandManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:244: 错误: 找不到符号
+   public ClientPaths getClientPaths() {
+          ^
+  符号:   类 ClientPaths
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:248: 错误: 找不到符号
+   public BackgroundShaderManager getBackgroundShaderManager() {
+          ^
+  符号:   类 BackgroundShaderManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:252: 错误: 找不到符号
+   public YawPitchHelper getYawPitchHelper() {
+          ^
+  符号:   类 YawPitchHelper
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:256: 错误: 找不到符号
+   public ModuleRegistry getModuleRegistry() {
+          ^
+  符号:   类 ModuleRegistry
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:260: 错误: 找不到符号
+   public ClickGuiScreen getClickGui() {
+          ^
+  符号:   类 ClickGuiScreen
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:264: 错误: 找不到符号
+   public MouseWheelTracker getMouseWheelTracker() {
+          ^
+  符号:   类 MouseWheelTracker
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:268: 错误: 找不到符号
+   public DiscordRpcManager getDiscordRpcManager() {
+          ^
+  符号:   类 DiscordRpcManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:272: 错误: 找不到符号
+   public RotationController getRotationController() {
+          ^
+  符号:   类 RotationController
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:276: 错误: 找不到符号
+   public void setBackgroundShaderManager(BackgroundShaderManager backgroundShaderManager2) {
+                                          ^
+  符号:   类 BackgroundShaderManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:280: 错误: 找不到符号
+   public void setMouseWheelTracker(MouseWheelTracker mouseWheelTracker2) {
+                                    ^
+  符号:   类 MouseWheelTracker
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:288: 错误: 找不到符号
+   public ClientTabManager getClientTabManager() {
+          ^
+  符号:   类 ClientTabManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:292: 错误: 找不到符号
+   public ChangeLogLoader getChangeLogLoader() {
+          ^
+  符号:   类 ChangeLogLoader
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:327: 错误: 找不到符号
+   public ProtectorManager getProtectorManager() {
+          ^
+  符号:   类 ProtectorManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:351: 错误: 找不到符号
+   public ProxyEntry getProxy() {
+          ^
+  符号:   类 ProxyEntry
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:355: 错误: 找不到符号
+   public synchronized void setProxy(ProxyEntry proxyEntry) {
+                                     ^
+  符号:   类 ProxyEntry
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:359: 错误: 找不到符号
+   public void setYawPitchHelper(PlayerRotationHandler playerRotationHandler) {
+                                 ^
+  符号:   类 PlayerRotationHandler
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:363: 错误: 找不到符号
+   public SettingDescriptionManager getSettingDescriptionManager() {
+          ^
+  符号:   类 SettingDescriptionManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:367: 错误: 找不到符号
+   public SettingNameManager getSettingNameManager() {
+          ^
+  符号:   类 SettingNameManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:375: 错误: 找不到符号
+   public ConfigManager getConfigManager() {
+          ^
+  符号:   类 ConfigManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:379: 错误: 找不到符号
+   public ClientUserProfile getUserProfile() {
+          ^
+  符号:   类 ClientUserProfile
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:383: 错误: 找不到符号
+   public void setUserProfile(ClientUserProfile clientUserProfile) {
+                              ^
+  符号:   类 ClientUserProfile
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:406: 错误: 找不到符号
+   public QuestManager getQuestManager() {
+          ^
+  符号:   类 QuestManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:410: 错误: 找不到符号
+   public void setQuestManager(QuestManager questManager2) {
+                               ^
+  符号:   类 QuestManager
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:414: 错误: 找不到符号
+   public EventWarmupDummyModule getEventWarmupDummyModule() {
+          ^
+  符号:   类 EventWarmupDummyModule
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\Augustus.java:418: 错误: 找不到符号
+   public void setEventWarmupDummyModule(EventWarmupDummyModule event) {
+                                         ^
+  符号:   类 EventWarmupDummyModule
+  位置: 类 Augustus
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\ClientManagers.java:3: 错误: 找不到符号
+import net.augustus.modules.ModuleRegistry;
+                           ^
+  符号:   类 ModuleRegistry
+  位置: 程序包 net.augustus.modules
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\ClientManagers.java:4: 错误: 找不到符号
+import net.augustus.settings.SettingManager;
+                            ^
+  符号:   类 SettingManager
+  位置: 程序包 net.augustus.settings
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\ClientManagers.java:5: 错误: 找不到符号
+import net.augustus.utils.rotation.RotationController;
+                                  ^
+  符号:   类 RotationController
+  位置: 程序包 net.augustus.utils.rotation
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\ClientManagers.java:6: 错误: 找不到符号
+import net.augustus.modules.ModuleManager;
+                           ^
+  符号:   类 ModuleManager
+  位置: 程序包 net.augustus.modules
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\ClientManagers.java:9: 错误: 找不到符号
+   public static ModuleManager moduleManager;
+                 ^
+  符号:   类 ModuleManager
+  位置: 类 ClientManagers
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\ClientManagers.java:10: 错误: 找不到符号
+   public static ModuleRegistry moduleRegistry;
+                 ^
+  符号:   类 ModuleRegistry
+  位置: 类 ClientManagers
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\ClientManagers.java:11: 错误: 找不到符号
+   public static SettingManager settingManager;
+                 ^
+  符号:   类 SettingManager
+  位置: 类 ClientManagers
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\ClientManagers.java:12: 错误: 找不到符号
+   public static RotationController rotationController;
+                 ^
+  符号:   类 RotationController
+  位置: 类 ClientManagers
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\events\EventMoveInput.java:6: 错误: 程序包de.florianmichael.dietrichev
+ents2不存在
+import de.florianmichael.dietrichevents2.AbstractEvent;
+                                        ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\settings\BooleanValue.java:7: 错误: 程序包net.augustus.font不存在
+import net.augustus.font.CustomFontUtil;
+                        ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\settings\BooleanValue.java:10: 错误: 程序包net.augustus.font不存在
+import net.augustus.font.FontManager;
+                        ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\settings\BooleanValue.java:11: 错误: 程序包net.augustus.render不存在
+import net.augustus.render.RenderUtil;
+                          ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\settings\Setting.java:5: 错误: 程序包net.augustus.clickgui不存在
+import net.augustus.clickgui.MainClickGuiWindow;
+                            ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\settings\Setting.java:6: 错误: 程序包net.augustus.font不存在
+import net.augustus.font.CustomFontUtil;
+                        ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\settings\Setting.java:7: 错误: 程序包net.augustus.font不存在
+import net.augustus.font.FontManager;
+                        ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\settings\Setting.java:8: 错误: 程序包net.augustus.render不存在
+import net.augustus.render.RenderUtil;
+                          ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\settings\Setting.java:12: 错误: 找不到符号
+import net.augustus.modules.AbstractFeature;
+                           ^
+  符号:   类 AbstractFeature
+  位置: 程序包 net.augustus.modules
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\settings\Setting.java:13: 错误: 找不到符号
+import net.augustus.modules.Categorys;
+                           ^
+  符号:   类 Categorys
+  位置: 程序包 net.augustus.modules
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\settings\Setting.java:15: 错误: 程序包net.augustus.modules.misc不存在
+import net.augustus.modules.misc.Dummy;
+                                ^
+D:\mc\ide\EDNeko\build\sources\main\java\net\augustus\settings\Setting.java:17: 错误: 找不到符号
+public abstract class Setting extends AbstractFeature {
+                                      ^
+  符号: 类 AbstractFeature
+100 个错误
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output. Run with
+ --scan to get full insights.
+
+* Get more help at https://help.gradle.org
+
+BUILD FAILED in 4s

@@ -46,7 +46,8 @@ class HighViaFly(parent: LoftilyFly) : LoftilyFlyMode("HighViaPacket", parent) {
             PacketUtils.sendPacket(
                 C03PacketPlayer.C04PacketPlayerPosition(
                     packet.x, packet.y, packet.z, packet.onGround
-                )
+                ),
+                triggerEvent = false
             )
         }
     }

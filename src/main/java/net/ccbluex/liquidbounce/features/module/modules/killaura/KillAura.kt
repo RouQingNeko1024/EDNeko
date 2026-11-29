@@ -38,6 +38,7 @@ import net.ccbluex.liquidbounce.utils.render.RenderUtils.drawCircle
 import net.ccbluex.liquidbounce.utils.render.RenderUtils.drawEntityBox
 import net.ccbluex.liquidbounce.utils.render.RenderUtils.drawPlatform
 import net.ccbluex.liquidbounce.utils.render.WorldToScreen
+import net.ccbluex.liquidbounce.utils.rotation.RandomizationModeFactory
 import net.ccbluex.liquidbounce.utils.rotation.RandomizationSettings
 import net.ccbluex.liquidbounce.utils.rotation.RaycastUtils.raycastEntity
 import net.ccbluex.liquidbounce.utils.rotation.RaycastUtils.runWithModifiedRaycastResult
@@ -75,6 +76,7 @@ import net.minecraft.network.play.client.C08PacketPlayerBlockPlacement
 import net.minecraft.potion.Potion
 import net.minecraft.util.*
 import net.minecraft.client.renderer.GlStateManager
+import net.minecraft.client.renderer.entity.RenderManager
 import org.lwjgl.input.Keyboard
 import org.lwjgl.opengl.GL11
 import java.awt.Color
@@ -462,6 +464,7 @@ object KillAura : Module("KillAura", Category.KILLAURA, Keyboard.KEY_R) {
         handleFailedSwings()
 
         drawAimPointBox()
+        drawNekoNoiseDebug()
 
         computeAimPointScreenPos()
 
@@ -1336,6 +1339,64 @@ object KillAura : Module("KillAura", Category.KILLAURA, Keyboard.KEY_R) {
                 }
             }
         }
+    }
+
+    private fun drawNekoNoiseDebug() {
+        val cfg = KillAuraRenderAimPointBox
+        if (!cfg.renderNekoNoiseAim) return
+
+        val neko = RandomizationModeFactory.getNekoNoise()
+        val rm = mc.renderManager
+        val style = cfg.nekoNoisePointStyle
+        val size = cfg.nekoNoisePointSize.toDouble()
+
+        if (cfg.drawPointA) neko.renderPointA?.let { drawNekoNoisePoint(it - rm.renderPos, size, style, cfg.pointAColor) }
+        if (cfg.drawPointB) neko.renderPointB?.let { drawNekoNoisePoint(it - rm.renderPos, size, style, cfg.pointBColor) }
+        if (cfg.drawPointC) neko.renderPointC?.let { drawNekoNoisePoint(it - rm.renderPos, size, style, cfg.pointCColor) }
+
+        if (cfg.drawRotationCurve && neko.renderRotationCurve.size > 1) {
+            drawNekoNoiseCurve(neko.renderRotationCurve, rm, cfg.rotationCurveColor, cfg.nekoNoiseCurveWidth)
+        }
+        if (cfg.drawPredictionCurve && neko.renderPredictionCurve.size > 1) {
+            drawNekoNoiseCurve(neko.renderPredictionCurve, rm, cfg.predictionCurveColor, cfg.nekoNoiseCurveWidth)
+        }
+    }
+
+    private fun drawNekoNoisePoint(pos: Vec3, size: Double, style: String, color: Color) {
+        when (style) {
+            "Box" -> {
+                val box = AxisAlignedBB(0.0, 0.0, 0.0, size, size, size).offset(pos)
+                RenderUtils.drawAxisAlignedBB(box, color)
+            }
+            "Circle" -> drawAimPointCircle(pos, size, color)
+            "Square" -> drawAimPointSquare(pos, size, color, outline = false)
+            "SquareOutline" -> drawAimPointSquare(pos, size, color, outline = true)
+        }
+    }
+
+    private fun drawNekoNoiseCurve(points: List<Vec3>, rm: RenderManager, color: Color, width: Float) {
+        if (points.size < 2) return
+        GL11.glPushMatrix()
+        GL11.glDisable(GL11.GL_TEXTURE_2D)
+        GL11.glEnable(GL11.GL_BLEND)
+        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA)
+        GL11.glDisable(GL11.GL_DEPTH_TEST)
+        GL11.glDepthMask(false)
+        GL11.glEnable(GL11.GL_LINE_SMOOTH)
+        GL11.glHint(GL11.GL_LINE_SMOOTH_HINT, GL11.GL_NICEST)
+        GL11.glLineWidth(width)
+        GL11.glColor4f(color.red / 255f, color.green / 255f, color.blue / 255f, color.alpha / 255f)
+        GL11.glBegin(GL11.GL_LINE_STRIP)
+        for (p in points) {
+            GL11.glVertex3d(p.xCoord - rm.renderPos.xCoord, p.yCoord - rm.renderPos.yCoord, p.zCoord - rm.renderPos.zCoord)
+        }
+        GL11.glEnd()
+        GL11.glDepthMask(true)
+        GL11.glEnable(GL11.GL_DEPTH_TEST)
+        GL11.glDisable(GL11.GL_LINE_SMOOTH)
+        GL11.glEnable(GL11.GL_TEXTURE_2D)
+        GL11.glDisable(GL11.GL_BLEND)
+        GL11.glPopMatrix()
     }
 
     private fun drawAimPointCircle(pos: Vec3, size: Double, color: Color) {

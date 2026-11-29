@@ -63,14 +63,32 @@ class ScoreboardElement(
     private val rounded by boolean("Rounded", false)
     private val roundedRadius by float("Rounded-Radius", 5F, 0F..30F) { rounded }
 
-    private val serverIp by choices("ServerIP", arrayOf("Normal", "None", "Client", "Website", "qwq", "Cat", "Styles", "Flux", "FDP", "Senrenbanka"), "Client")
+    private val serverIp by choices("ServerIP", arrayOf("Normal", "None", "Client", "Website", "qwq", "Cat", "Styles", "Flux", "FDP", "Senrenbanka", "hyp"), "Client")
 
     private val textShadow by boolean("TextShadow", false)
     private val showNumbers by boolean("ShowNumbers", false)
     private val font by font("Font", Fonts.minecraftFont)
 
+    // ===== FakeTime：替换日期显示为指定月/日/年 =====
+    private val fakeTime by boolean("FakeTime", false)
+    private val fakeMonth by int("FakeTime-Month", 11, 1..12) { fakeTime }
+    private val fakeDay by int("FakeTime-Day", 13, 1..31) { fakeTime }
+    private val fakeYear by int("FakeTime-Year", 26, 0..99) { fakeTime }
+
     private val domainRegex =
         Regex("\\b(?:[a-zA-Z0-9](?:[a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}\\b|欧|OMG|onmygod|@|工作室|KKC|Domcer|network|kkc|weipu|布吉岛|像素未来|国际版|庭", RegexOption.IGNORE_CASE)
+
+    /** 匹配两位/两位/两位格式的日期（如 11/13/26），也可能带分隔前缀文本 */
+    private val fakeTimeRegex =
+        Regex("\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b|\\d{1,2}/\\d{1,2}/\\d{2,4}")
+
+    /** 将文本中的日期替换为配置的月/日/年（各两位数字） */
+    private fun transformFakeTime(text: String): String {
+        if (!fakeTime) return text
+        val pad = { n: Int -> n.toString().padStart(2, '0') }
+        val replacement = "${pad(fakeMonth)}/${pad(fakeDay)}/${pad(fakeYear)}"
+        return fakeTimeRegex.replace(text) { replacement }
+    }
 
     private fun drawGradientBackground(minX: Float, minY: Float, maxX: Float, maxY: Float) {
         glPushAttrib(GL_ALL_ATTRIB_BITS)
@@ -150,6 +168,7 @@ class ScoreboardElement(
                     "styles" -> "$colorCode§bstyle.wtf"
                     "flux" -> "$colorCode§bflux.today"
                     "fdp" -> "$colorCode§7[§b§lFDPClient§r§7]"
+                    "hyp" -> "§ewww.hypixel.net"
                     "senrenbanka" -> "$colorCode§d§lSenrenbanka.wtf"
                     else -> name
                 }
@@ -304,6 +323,7 @@ class ScoreboardElement(
             val scorePoints = "${EnumChatFormatting.RED}${score.scorePoints}"
 
             name = transformServerIp(name)
+            name = transformFakeTime(name)
 
             val height = maxHeight - index * fontHeight
 
@@ -322,7 +342,8 @@ class ScoreboardElement(
             }
 
             if (index == scoreCollection.size - 1) {
-                val title = transformServerIp(objective.displayName)
+                var title = transformServerIp(objective.displayName)
+                title = transformFakeTime(title)
                 val titleX = if (side.horizontal == Side.Horizontal.LEFT) {
                     (l1 + 2 + (maxWidth - fontRenderer.getStringWidth(title)) / 2).toFloat()
                 } else {

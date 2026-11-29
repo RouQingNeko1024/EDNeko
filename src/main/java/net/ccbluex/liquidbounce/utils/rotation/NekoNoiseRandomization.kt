@@ -2,6 +2,7 @@ package net.ccbluex.liquidbounce.utils.rotation
 
 import net.ccbluex.liquidbounce.config.Configurable
 import net.ccbluex.liquidbounce.features.module.Module
+import net.ccbluex.liquidbounce.utils.client.chat
 import net.ccbluex.liquidbounce.utils.extensions.isMoving
 import net.minecraft.entity.Entity
 import net.minecraft.entity.EntityLivingBase
@@ -89,8 +90,51 @@ class NekoNoiseRandomization : RandomizationMode {
     private var noisePhase = 0f
     private var fovSlowdownActive = false
     private var fovSlowdownAmount = 0f
+
+    // ==================== 人类化转头脉冲状态 ====================
+    private var humanizeActiveTicks = 0
+    private var humanizePhase = 0f
+    private var humanizeOffsetYaw = 0f
+    private var humanizeOffsetPitch = 0f
+    private val humanizeRandom = Random(System.nanoTime())
     private var targetEntity: Entity? = null
     private var eyePos: Vec3 = Vec3(0.0, 0.0, 0.0)
+
+    // ==================== 渲染暴露数据 ====================
+    /** 离视点最近的点 A（世界坐标） */
+    var renderPointA: Vec3? = null
+        private set
+    /** 转头代价最小的点 B（世界坐标） */
+    var renderPointB: Vec3? = null
+        private set
+    /** 视线射线最近命中点 C（世界坐标） */
+    var renderPointC: Vec3? = null
+        private set
+    /** 旋转曲线世界坐标点集（渲染折线用） */
+    val renderRotationCurve = mutableListOf<Vec3>()
+    /** 预测旋转曲线世界坐标点集（渲染折线用） */
+    val renderPredictionCurve = mutableListOf<Vec3>()
+
+    private var lastDevLogTick = 0L
+    private val devLogInterval = 20L
+    private var devLogBuffer = mutableListOf<String>()
+
+    /** 判定本 tick 是否需要输出 devlog（节流） */
+    private fun shouldDevlog(): Boolean = (tickCounter - lastDevLogTick) >= devLogInterval
+
+    /** 将曲线转换为世界坐标点集（以 current + 曲线增量作为绝对朝向，从 eyePos 投影到目标距离） */
+    private fun curveToWorld(curve: RotationCurve, current: Rotation): List<Vec3> {
+        if (curve.points.isEmpty()) return emptyList()
+        val targetDist = targetEntity?.let { eyePos.distanceTo(RotationUtils.getCenter(it.entityBoundingBox)) }
+            ?: 6.0
+        val dist = targetDist.coerceAtLeast(0.1)
+        return curve.points.map { p ->
+            val absYaw = current.yaw + p.yaw
+            val absPitch = (current.pitch + p.pitch).coerceIn(-90f, 90f)
+            val dir = RotationUtils.getVectorForRotation(absYaw, absPitch)
+            eyePos.addVector(dir.xCoord * dist, dir.yCoord * dist, dir.zCoord * dist)
+        }
+    }
 
     fun getStateParams(config: NekoNoiseConfig, isMoving: Boolean, isClicking: Boolean, isStationary: Boolean): StateParams {
         return when {
@@ -128,6 +172,8 @@ class NekoNoiseRandomization : RandomizationMode {
         val isStationary = !isMoving
         val isClicking = false
         val state = PlayerState(isMoving, isClicking, isStationary)
+        val dev = shouldDevlog()
+        if (dev) devLogBuffer = mutableListOf()
 
         // 更新视线起点
         eyePos = if (player != null) {
@@ -146,43 +192,67 @@ class NekoNoiseRandomization : RandomizationMode {
         }
 
         // ===== 层 1：计算转头 =====
-        val rotationDiff = layer1ComputeRotation(current, target)
+        val rotationDiff = applyHumanizeOffset(layer1ComputeRotation(current, target), config)
+        if (dev) devLogBuffer += "L1 ComputeRotation: yawDiff=${"%.2f".format(rotationDiff.yaw)} pitchDiff=${"%.2f".format(rotationDiff.pitch)}"
 
         // ===== 层 2：计算预判位置 =====
         val predictedTarget = layer2Prediction(target, config)
+        if (dev) devLogBuffer += "L2 Prediction: predicted=(yaw=${"%.2f".format(predictedTarget.yaw)} pitch=${"%.2f".format(predictedTarget.pitch)})"
 
         // ===== 层 3：计算出旋转曲线与预判初始旋转曲线 =====
         val initCurves = layer3InitialCurves(rotationDiff, predictedTarget, config)
+        if (dev) devLogBuffer += "L3 InitialCurves: rotPts=${initCurves.first.points.size} predPts=${initCurves.second.points.size}"
 
         // ===== 层 4：第一层随机化预判曲线 =====
         val randomizedPrediction = layer4RandomizePrediction(initCurves.second, state, config)
+        if (dev) devLogBuffer += "L4 RandomizePrediction: pts=${randomizedPrediction.points.size} laziness=${"%.3f".format(lazinessAccumulator)} inertia=${"%.3f".format(inertiaAccumulator)}"
 
         // ===== 层 5：旋转曲线按照预判曲线拟合 =====
         val fittedCurve = layer5FitToPrediction(initCurves.first, randomizedPrediction, config)
+        if (dev) devLogBuffer += "L5 FitToPrediction: blend=${"%.3f".format(config.predictionBlend)} pts=${fittedCurve.points.size}"
 
         // ===== 层 6：计算出距离目标优势攻击点 =====
         val bestPoint = layer6AdvantagePoints(fittedCurve, target, config)
+        if (dev) devLogBuffer += "L6 AdvantagePoints: best=(yaw=${"%.2f".format(bestPoint.yaw)} pitch=${"%.2f".format(bestPoint.pitch)}) A=${renderPointA != null} B=${renderPointB != null} C=${renderPointC != null}"
 
         // ===== 层 7：旋转曲线拟合最近点 =====
         val refittedCurve = layer7FitToBestPoint(fittedCurve, bestPoint, config)
+        if (dev) devLogBuffer += "L7 FitToBestPoint: pts=${refittedCurve.points.size}"
 
         // ===== 层 8：第二层随机化旋转曲线 =====
         val layer2Randomized = layer8SecondRandomize(refittedCurve, state, config)
+        if (dev) devLogBuffer += "L8 SecondRandomize: fovActive=$fovSlowdownActive noiseMax=${"%.3f".format(config.noiseMaxValue)}"
 
         // ===== 层 9：第二次平滑旋转曲线 =====
         val smoothedCurve = layer9SecondSmooth(layer2Randomized, state, config)
+        if (dev) devLogBuffer += "L9 SecondSmooth: amplify=${"%.3f".format(config.smoothAmplifyMultiplier * (if (state.isMoving) config.movingSmoothAmplifyMultiplier else 1f))}"
 
         // ===== 层 10：第一次仿真化 =====
         val simulatedCurve = layer10Simulate(smoothedCurve, config)
+        if (dev) devLogBuffer += "L10 Simulate: decayType=${config.simDecayType} amplifyType=${config.simAmplifyType} ticksSinceAttack=${(tickCounter - lastAttackTick).coerceAtLeast(0)}"
 
         // ===== 层 11：随机化旋转曲线路径 =====
         val candidates = layer11MultiCurve(simulatedCurve, config)
+        if (dev) devLogBuffer += "L11 MultiCurve: candidates=${candidates.size} count=${config.curveCount}"
 
         // ===== 层 12：选择曲线路径 =====
         val selectedCurve = layer12SelectCurve(candidates, target, config)
+        if (dev) devLogBuffer += "L12 SelectCurve: strategy=${config.curveSelectStrategy} selectedPts=${selectedCurve.points.size}"
 
         // ===== 层 13：真正转头 =====
         val finalRotation = layer13ApplyRotation(selectedCurve, current, config)
+        if (dev) devLogBuffer += "L13 ApplyRotation: final=(yaw=${"%.2f".format(finalRotation.yaw)} pitch=${"%.2f".format(finalRotation.pitch)})"
+
+        if (dev) {
+            devLogBuffer.forEach { chat(it) }
+            lastDevLogTick = tickCounter
+        }
+
+        // 记录渲染用曲线（世界坐标）
+        renderRotationCurve.clear()
+        renderRotationCurve.addAll(curveToWorld(selectedCurve, current))
+        renderPredictionCurve.clear()
+        renderPredictionCurve.addAll(curveToWorld(fittedCurve, current))
 
         previousRotation = finalRotation
         return finalRotation
@@ -193,6 +263,47 @@ class NekoNoiseRandomization : RandomizationMode {
         val yawDiff = wrapAngleDegrees(target.yaw - current.yaw)
         val pitchDiff = (target.pitch - current.pitch).coerceIn(-90f, 90f)
         return RotationDiff(yawDiff, pitchDiff)
+    }
+
+    /** 人类化转头：在已对准目标时注入随机过冲-回正脉冲转头，打破机器感的精确瞄准 */
+    private fun applyHumanizeOffset(diff: RotationDiff, config: NekoNoiseConfig): RotationDiff {
+        if (!config.humanizeEnabled) {
+            humanizeActiveTicks = 0
+            return diff
+        }
+
+        val alignedThreshold = config.humanizeThreshold.coerceAtLeast(0.1f)
+        val isAligned = abs(diff.yaw) < alignedThreshold && abs(diff.pitch) < alignedThreshold
+
+        if (humanizeActiveTicks > 0) {
+            humanizeActiveTicks--
+            val t = humanizePhase
+            humanizePhase += config.humanizeSpeed
+            // 正弦过冲-回正：先向随机方向冲出再平滑回中
+            val curve = sin(t).toFloat()
+            return RotationDiff(
+                diff.yaw + humanizeOffsetYaw * curve,
+                (diff.pitch + humanizeOffsetPitch * curve).coerceIn(-90f, 90f)
+            )
+        }
+
+        if (!isAligned) return diff
+
+        // 已对准：以一定概率启动人类化脉冲
+        if (humanizeRandom.nextFloat() <= config.humanizeChance / 100f) {
+            val maxAmp = config.humanizeNoiseMax
+            humanizeActiveTicks = config.humanizeTicks.coerceAtLeast(1)
+            humanizePhase = 0f
+            humanizeOffsetYaw = (humanizeRandom.nextFloat() * 2f - 1f) * maxAmp
+            humanizeOffsetPitch = (humanizeRandom.nextFloat() * 2f - 1f) * maxAmp * 0.6f
+            val curve = sin(0f).toFloat()
+            return RotationDiff(
+                diff.yaw + humanizeOffsetYaw * curve,
+                (diff.pitch + humanizeOffsetPitch * curve).coerceIn(-90f, 90f)
+            )
+        }
+
+        return diff
     }
 
     // ─── 层 2：计算预判位置 ───
@@ -348,8 +459,16 @@ class NekoNoiseRandomization : RandomizationMode {
         val hitboxScale = config.hitboxScale.coerceIn(0.1f, 1f)
 
         if (entity == null) {
+            renderPointA = null
+            renderPointB = null
+            renderPointC = null
             return RotationPoint(target.yaw, target.pitch)
         }
+
+        // 无论阈值如何，都计算三个优势点世界坐标用于渲染
+        computePointA(entity, hitboxScale)
+        computePointB(entity, hitboxScale)
+        computePointC(entity, hitboxScale)
 
         return when {
             absYaw >= threshold90 -> {
@@ -378,6 +497,7 @@ class NekoNoiseRandomization : RandomizationMode {
         val closestZ = eyePos.zCoord.coerceIn(scaledBb.minZ, scaledBb.maxZ)
 
         val closestPoint = Vec3(closestX, closestY, closestZ)
+        renderPointA = closestPoint
         val diffX = closestPoint.xCoord - eyePos.xCoord
         val diffY = closestPoint.yCoord - eyePos.yCoord
         val diffZ = closestPoint.zCoord - eyePos.zCoord
@@ -441,6 +561,7 @@ class NekoNoiseRandomization : RandomizationMode {
             }
         }
 
+        renderPointB = bestPoint
         val diffX = bestPoint.xCoord - eyePos.xCoord
         val diffY = bestPoint.yCoord - eyePos.yCoord
         val diffZ = bestPoint.zCoord - eyePos.zCoord
@@ -485,6 +606,7 @@ class NekoNoiseRandomization : RandomizationMode {
 
         if (tMin <= tMax && tMin > 0) {
             val hitPoint = eyePos.addVector(lookVec.xCoord * tMin, lookVec.yCoord * tMin, lookVec.zCoord * tMin)
+            renderPointC = hitPoint
             val diffX = hitPoint.xCoord - eyePos.xCoord
             val diffY = hitPoint.yCoord - eyePos.yCoord
             val diffZ = hitPoint.zCoord - eyePos.zCoord
@@ -497,6 +619,7 @@ class NekoNoiseRandomization : RandomizationMode {
 
         // Fallback: use bounding box center
         val center = RotationUtils.getCenter(scaledBb)
+        renderPointC = center
         val diffX = center.xCoord - eyePos.xCoord
         val diffY = center.yCoord - eyePos.yCoord
         val diffZ = center.zCoord - eyePos.zCoord
@@ -742,8 +865,11 @@ class NekoNoiseRandomization : RandomizationMode {
         config: NekoNoiseConfig
     ): Rotation {
         val point = curve.points.firstOrNull() ?: return current
-        val newYaw = current.yaw + point.yaw
-        val newPitch = (current.pitch + point.pitch).coerceIn(-90f, 90f)
+        // 最终转头幅度倍率：可让 NekoNoise 转头效果更明显
+        val yawAmplify = config.finalYawAmplify
+        val pitchAmplify = config.finalPitchAmplify
+        val newYaw = current.yaw + wrapAngleDegrees(point.yaw * yawAmplify)
+        val newPitch = (current.pitch + (point.pitch * pitchAmplify).coerceIn(-90f, 90f)).coerceIn(-90f, 90f)
         return Rotation(newYaw, newPitch)
     }
 
@@ -770,248 +896,276 @@ class NekoNoiseConfig(owner: Module, val generalApply: () -> Boolean = { true })
     }
 
     // ==================== 状态矩阵：移动时 ====================
-    val movingAmplification by float("Moving/Amplification", 1f, 0f..10f) {
+    val movingAmplification by float("01/Amplification", 1f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingReduction by float("Moving/Reduction", 1f, 0f..10f) {
+    val movingReduction by float("01/Reduction", 1f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingMultiplier by float("Moving/Multiplier", 1f, 0f..10f) {
+    val movingMultiplier by float("01/Multiplier", 1f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingDecay by float("Moving/Decay", 0.1f, 0f..1f) {
+    val movingDecay by float("01/Decay", 0.1f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingSeed by float("Moving/Seed", 42f, 0f..100000f) {
+    val movingSeed by float("01/Seed", 42f, 0f..100000f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingAmplificationMax by float("Moving/AmplificationMax", 5f, 0f..20f) {
+    val movingAmplificationMax by float("01/AmplificationMax", 5f, 0f..20f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingAmplificationMin by float("Moving/AmplificationMin", 0.1f, 0f..5f) {
+    val movingAmplificationMin by float("01/AmplificationMin", 0.1f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingDecayMin by float("Moving/DecayMin", 0.01f, 0f..1f) {
+    val movingDecayMin by float("01/DecayMin", 0.01f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingDecayMax by float("Moving/DecayMax", 0.5f, 0f..1f) {
+    val movingDecayMax by float("01/DecayMax", 0.5f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingMultiplierMax by float("Moving/MultiplierMax", 5f, 0f..20f) {
+    val movingMultiplierMax by float("01/MultiplierMax", 5f, 0f..20f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
 
     // ==================== 状态矩阵：静止时 ====================
-    val stationaryAmplification by float("Stationary/Amplification", 1f, 0f..10f) {
+    val stationaryAmplification by float("02/Amplification", 1f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val stationaryReduction by float("Stationary/Reduction", 1f, 0f..10f) {
+    val stationaryReduction by float("02/Reduction", 1f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val stationaryMultiplier by float("Stationary/Multiplier", 1f, 0f..10f) {
+    val stationaryMultiplier by float("02/Multiplier", 1f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val stationaryDecay by float("Stationary/Decay", 0.1f, 0f..1f) {
+    val stationaryDecay by float("02/Decay", 0.1f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val stationarySeed by float("Stationary/Seed", 42f, 0f..100000f) {
+    val stationarySeed by float("02/Seed", 42f, 0f..100000f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val stationaryAmplificationMax by float("Stationary/AmplificationMax", 5f, 0f..20f) {
+    val stationaryAmplificationMax by float("02/AmplificationMax", 5f, 0f..20f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val stationaryAmplificationMin by float("Stationary/AmplificationMin", 0.1f, 0f..5f) {
+    val stationaryAmplificationMin by float("02/AmplificationMin", 0.1f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val stationaryDecayMin by float("Stationary/DecayMin", 0.01f, 0f..1f) {
+    val stationaryDecayMin by float("02/DecayMin", 0.01f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val stationaryDecayMax by float("Stationary/DecayMax", 0.5f, 0f..1f) {
+    val stationaryDecayMax by float("02/DecayMax", 0.5f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val stationaryMultiplierMax by float("Stationary/MultiplierMax", 5f, 0f..20f) {
+    val stationaryMultiplierMax by float("02/MultiplierMax", 5f, 0f..20f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
 
     // ==================== 状态矩阵：点击时 ====================
-    val clickAmplification by float("Clicking/Amplification", 1.5f, 0f..10f) {
+    val clickAmplification by float("03/Amplification", 1.5f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val clickReduction by float("Clicking/Reduction", 0.8f, 0f..10f) {
+    val clickReduction by float("03/Reduction", 0.8f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val clickMultiplier by float("Clicking/Multiplier", 1.2f, 0f..10f) {
+    val clickMultiplier by float("03/Multiplier", 1.2f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val clickDecay by float("Clicking/Decay", 0.05f, 0f..1f) {
+    val clickDecay by float("03/Decay", 0.05f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val clickSeed by float("Clicking/Seed", 42f, 0f..100000f) {
+    val clickSeed by float("03/Seed", 42f, 0f..100000f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val clickAmplificationMax by float("Clicking/AmplificationMax", 8f, 0f..20f) {
+    val clickAmplificationMax by float("03/AmplificationMax", 8f, 0f..20f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val clickAmplificationMin by float("Clicking/AmplificationMin", 0.5f, 0f..5f) {
+    val clickAmplificationMin by float("03/AmplificationMin", 0.5f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val clickDecayMin by float("Clicking/DecayMin", 0.01f, 0f..1f) {
+    val clickDecayMin by float("03/DecayMin", 0.01f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val clickDecayMax by float("Clicking/DecayMax", 0.3f, 0f..1f) {
+    val clickDecayMax by float("03/DecayMax", 0.3f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val clickMultiplierMax by float("Clicking/MultiplierMax", 8f, 0f..20f) {
+    val clickMultiplierMax by float("03/MultiplierMax", 8f, 0f..20f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
 
     // ==================== 预判参数 ====================
-    val predictionEnabled by boolean("Prediction/Enabled", true) {
+    val predictionEnabled by boolean("04/Enabled", true) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val predictionConservative by float("Prediction/Conservative", 0.5f, 0f..1f) {
+    val predictionConservative by float("04/Conservative", 0.5f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val predictionMultiplier by float("Prediction/Multiplier", 1f, 0f..5f) {
+    val predictionMultiplier by float("04/Multiplier", 1f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val predictionBlend by float("Prediction/Blend", 0.5f, 0f..1f) {
+    val predictionBlend by float("04/Blend", 0.5f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
 
     // ==================== 第一层随机化参数 ====================
-    val noiseJitter by float("Layer1/NoiseJitter", 0.5f, 0f..10f) {
+    val noiseJitter by float("05/NoiseJitter", 0.5f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val noiseSeed by float("Layer1/NoiseSeed", 12345f, 0f..100000f) {
+    val noiseSeed by float("05/NoiseSeed", 12345f, 0f..100000f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val inertia by float("Layer1/Inertia", 0f, 0f..100f) {
+    val inertia by float("05/Inertia", 0f, 0f..100f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val laziness by float("Layer1/Laziness", 0f, 0f..100f) {
+    val laziness by float("05/Laziness", 0f, 0f..100f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val attackNoiseJitterAmplification by float("Layer1/AttackNoiseJitterAmplification", 2f, 0f..10f) {
+    val attackNoiseJitterAmplification by float("05/AttackNoiseJitterAmplification", 2f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val attackLazinessAmplification by float("Layer1/AttackLazinessAmplification", 1.5f, 0f..10f) {
+    val attackLazinessAmplification by float("05/AttackLazinessAmplification", 1.5f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val attackLazinessReduction by float("Layer1/AttackLazinessReduction", 0.5f, 0f..10f) {
+    val attackLazinessReduction by float("05/AttackLazinessReduction", 0.5f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val nonAttackLazinessReduction by float("Layer1/NonAttackLazinessReduction", 1f, 0f..10f) {
+    val nonAttackLazinessReduction by float("05/NonAttackLazinessReduction", 1f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val maxInertia by float("Layer1/MaxInertia", 80f, 0f..100f) {
+    val maxInertia by float("05/MaxInertia", 80f, 0f..100f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
 
     // ==================== 优势攻击点参数 ====================
-    val threshold90 by float("Advantage/Threshold90", 90f, 0f..180f) {
+    val threshold90 by float("06/Threshold90", 90f, 0f..180f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val threshold20 by float("Advantage/Threshold20", 20f, 0f..180f) {
+    val threshold20 by float("06/Threshold20", 20f, 0f..180f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val hitboxScale by float("Advantage/HitboxScale", 0.8f, 0.1f..1f) {
+    val hitboxScale by float("06/HitboxScale", 0.8f, 0.1f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
 
     // ==================== 第二层随机化参数 ====================
-    val fovSlowdownAmount by float("Layer2/FovSlowdownAmount", 0.5f, 0f..1f) {
+    val fovSlowdownAmount by float("07/FovSlowdownAmount", 0.5f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingNoiseJitter by float("Layer2/MovingNoiseJitter", 0.2f, 0f..5f) {
+    val movingNoiseJitter by float("07/MovingNoiseJitter", 0.2f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val clickingNoiseJitter by float("Layer2/ClickingNoiseJitter", 0.5f, 0f..5f) {
+    val clickingNoiseJitter by float("07/ClickingNoiseJitter", 0.5f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val rotatingNoiseJitter by float("Layer2/RotatingNoiseJitter", 0.3f, 0f..5f) {
+    val rotatingNoiseJitter by float("07/RotatingNoiseJitter", 0.3f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val jitterNoiseIncrease by float("Layer2/JitterNoiseIncrease", 0.1f, 0f..5f) {
+    val jitterNoiseIncrease by float("07/JitterNoiseIncrease", 0.1f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val noiseMaxValue by float("Layer2/NoiseMaxValue", 5f, 0f..20f) {
+    val noiseMaxValue by float("07/NoiseMaxValue", 5f, 0f..20f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val noiseDecayCurve by float("Layer2/NoiseDecayCurve", 0.5f, 0f..5f) {
+    val noiseDecayCurve by float("07/NoiseDecayCurve", 0.5f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val inertiaDecayRate by float("Layer2/InertiaDecayRate", 0.1f, 0f..1f) {
+    val inertiaDecayRate by float("07/InertiaDecayRate", 0.1f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
 
     // ==================== 平滑层参数 ====================
-    val smoothAmplifyMultiplier by float("Smooth/AmplifyMultiplier", 1.2f, 0f..5f) {
+    val smoothAmplifyMultiplier by float("08/AmplifyMultiplier", 1.2f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val smoothDecayMultiplier by float("Smooth/DecayMultiplier", 0.8f, 0f..1f) {
+    val smoothDecayMultiplier by float("08/DecayMultiplier", 0.8f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingSmoothAmplifyMultiplier by float("Smooth/MovingAmplifyMultiplier", 1f, 0f..5f) {
+    val movingSmoothAmplifyMultiplier by float("08/MovingAmplifyMultiplier", 1f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val movingSmoothDecayMultiplier by float("Smooth/MovingDecayMultiplier", 1f, 0f..5f) {
+    val movingSmoothDecayMultiplier by float("08/MovingDecayMultiplier", 1f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val stationarySmoothAmplifyMultiplier by float("Smooth/StationaryAmplifyMultiplier", 1f, 0f..5f) {
+    val stationarySmoothAmplifyMultiplier by float("08/StationaryAmplifyMultiplier", 1f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val stationarySmoothDecayMultiplier by float("Smooth/StationaryDecayMultiplier", 1f, 0f..5f) {
+    val stationarySmoothDecayMultiplier by float("08/StationaryDecayMultiplier", 1f, 0f..5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
 
     // ==================== 仿真化参数 ====================
-    val simTimeDecay by float("Simulation/TimeDecay", 0.01f, 0f..0.1f) {
+    val simTimeDecay by float("09/TimeDecay", 0.01f, 0f..0.1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val simDecayMin by float("Simulation/DecayMin", 0f, 0f..1f) {
+    val simDecayMin by float("09/DecayMin", 0f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val simDecayMax by float("Simulation/DecayMax", 0.5f, 0f..1f) {
+    val simDecayMax by float("09/DecayMax", 0.5f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val simDecayLowest by float("Simulation/DecayLowest", 0f, 0f..0.5f) {
+    val simDecayLowest by float("09/DecayLowest", 0f, 0f..0.5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val simDecayHighest by float("Simulation/DecayHighest", 0.3f, 0f..1f) {
+    val simDecayHighest by float("09/DecayHighest", 0.3f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val simIdleBoost by float("Simulation/IdleBoost", 0.1f, 0f..1f) {
+    val simIdleBoost by float("09/IdleBoost", 0.1f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val simIdleBoostMax by float("Simulation/IdleBoostMax", 0.5f, 0f..1f) {
+    val simIdleBoostMax by float("09/IdleBoostMax", 0.5f, 0f..1f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val simIdleBoostMin by float("Simulation/IdleBoostMin", 0f, 0f..0.5f) {
+    val simIdleBoostMin by float("09/IdleBoostMin", 0f, 0f..0.5f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val simIdleBoostHighest by float("Simulation/IdleBoostHighest", 0.8f, 0f..2f) {
+    val simIdleBoostHighest by float("09/IdleBoostHighest", 0.8f, 0f..2f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val simAmplifyType by choices("Simulation/AmplifyType", arrayOf("multiply", "add"), "multiply") {
+    val simAmplifyType by choices("09/AmplifyType", arrayOf("multiply", "add"), "multiply") {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val simDecayType by choices("Simulation/DecayType", arrayOf("divide", "subtract"), "subtract") {
+    val simDecayType by choices("09/DecayType", arrayOf("divide", "subtract"), "subtract") {
         randomizationMode == "NekoNoise" && generalApply()
     }
 
     // ==================== 路径层参数 ====================
-    val curveCount by int("Curve/Count", 3, 1..10) {
+    val curveCount by int("10/Count", 3, 1..10) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val curveSeed by int("Curve/Seed", 42, 0..100000) {
+    val curveSeed by int("10/Seed", 42, 0..100000) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val curveNoiseAmplitude by float("Curve/NoiseAmplitude", 0.5f, 0f..10f) {
+    val curveNoiseAmplitude by float("10/NoiseAmplitude", 0.5f, 0f..10f) {
         randomizationMode == "NekoNoise" && generalApply()
     }
-    val curveSelectStrategy by choices("Curve/SelectStrategy", arrayOf("closest", "smoothest", "first", "random"), "closest") {
+    val curveSelectStrategy by choices("10/SelectStrategy", arrayOf("closest", "smoothest", "first", "random"), "closest") {
         randomizationMode == "NekoNoise" && generalApply()
+    }
+
+    // ==================== 最终转头幅度参数 ====================
+    val finalYawAmplify by float("13/FinalYawAmplify", 1.5f, 0.1f..5f) {
+        randomizationMode == "NekoNoise" && generalApply()
+    }
+    val finalPitchAmplify by float("13/FinalPitchAmplify", 1.5f, 0.1f..5f) {
+        randomizationMode == "NekoNoise" && generalApply()
+    }
+
+    // ==================== 人类化转头参数 ====================
+    val humanizeEnabled by boolean("13/HumanizeEnabled", true) {
+        randomizationMode == "NekoNoise" && generalApply()
+    }
+    val humanizeChance by float("13/HumanizeChance", 60f, 0f..100f) {
+        randomizationMode == "NekoNoise" && humanizeEnabled && generalApply()
+    }
+    val humanizeNoiseMax by float("13/HumanizeNoiseMax", 1.5f, 0f..10f) {
+        randomizationMode == "NekoNoise" && humanizeEnabled && generalApply()
+    }
+    val humanizeTicks by int("13/HumanizeTicks", 12, 1..40) {
+        randomizationMode == "NekoNoise" && humanizeEnabled && generalApply()
+    }
+    val humanizeSpeed by float("13/HumanizeSpeed", 0.5f, 0.05f..3f) {
+        randomizationMode == "NekoNoise" && humanizeEnabled && generalApply()
+    }
+    val humanizeThreshold by float("13/HumanizeThreshold", 2f, 0.1f..10f) {
+        randomizationMode == "NekoNoise" && humanizeEnabled && generalApply()
     }
 }
 

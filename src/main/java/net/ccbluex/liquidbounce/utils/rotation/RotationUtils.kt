@@ -1082,7 +1082,7 @@ object RotationUtils : MinecraftInstance, Listenable {
 
         targetRotation?.let {
             limitAngleChange(serverRotation, it, settings,randomizationSettings).let { rotation ->
-                if (!settings.applyServerSide) {
+                if (!settings.applyServerSide && !settings.strafe) {
                     rotation.toPlayer(player)
                 } else {
                     currentRotation = rotation.fixedSensitivity()
@@ -1152,7 +1152,7 @@ object RotationUtils : MinecraftInstance, Listenable {
     val onStrafe = handler<StrafeEvent> { event ->
         val data = activeSettings ?: return@handler
 
-        if (!data.strafe) {
+        if (!data.strafe && !data.followRandomizationStrafe) {
             return@handler
         }
 

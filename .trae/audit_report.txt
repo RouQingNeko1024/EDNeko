@@ -1,0 +1,142 @@
+﻿### Augustus.java
+  net.augustus.clickgui.ClickGuiScreen | net.augustus.commands.CommandManager | net.augustus.config.ConfigManager | net.augustus.cosmetics.MoreCosmeticsBootstrap | net.augustus.discord.DiscordRpcManager | net.augustus.font.FontManager | net.augustus.modules.ModuleRegistry | net.augustus.modules.misc.helper.EventWarmupDummyModule | net.augustus.quests.QuestManager | net.augustus.settings.Setting | net.augustus.settings.SettingDescriptionManager | net.augustus.settings.SettingManager | net.augustus.settings.SettingNameManager | net.augustus.settings.options.NotificationCategoryOption | net.augustus.ui.menu.ChangeLogLoader | net.augustus.ui.menu.ClientTabManager | net.augustus.ui.notifications.NotificationLevel | net.augustus.ui.notifications.NotificationManager | net.augustus.utils.ChatUtil | net.augustus.utils.MinotarAvatarCache | net.augustus.utils.MouseWheelTracker | net.augustus.utils.PlayerRotationHandler | net.augustus.utils.ProtectorManager | net.augustus.utils.SystemTrayNotifier | net.augustus.utils.audio.ClientSounds | net.augustus.utils.file.ClientFileUtil | net.augustus.utils.file.ClientPaths | net.augustus.utils.network.ProxyEntry | net.augustus.utils.rotation.RotationController | net.augustus.utils.rotation.YawPitchHelper | net.augustus.utils.shader.BackgroundShaderManager | net.augustus.vendor.ClientUserProfile | net.augustus.viaversion.ViaAugustus | net.augustus.modules.ModuleManager | net.augustus.utils.TimeHelper
+### ClientManagers.java
+  net.augustus.modules.ModuleRegistry | net.augustus.settings.SettingManager | net.augustus.utils.rotation.RotationController | net.augustus.modules.ModuleManager
+### events\EventAttackSlowdown.java
+  net.augustus.events.listeners.AttackSlowdownListener | de.florianmichael.dietrichevents2.AbstractEvent
+### events\EventManager.java
+  net.augustus.Augustus | de.florianmichael.dietrichevents2.DietrichEvents2
+### events\EventMove.java
+  net.augustus.events.listeners.MoveListener | de.florianmichael.dietrichevents2.CancellableEvent
+### events\EventMoveInput.java
+  net.augustus.Augustus | net.augustus.events.listeners.MoveInputListener | net.augustus.utils.rotation.MoveFixMode | de.florianmichael.dietrichevents2.AbstractEvent
+### events\EventRender.java
+  net.augustus.events.listeners.RenderListener | de.florianmichael.dietrichevents2.AbstractEvent
+### events\EventSlowDown.java
+  net.augustus.events.listeners.SlowDownListener | de.florianmichael.dietrichevents2.AbstractEvent
+### events\EventStep.java
+  net.augustus.events.listeners.StepListener | de.florianmichael.dietrichevents2.AbstractEvent | de.florianmichael.dietrichevents2.StateTypes
+### events\listeners\AttackSlowdownListener.java
+  net.augustus.events.AttackSlowdownStage | net.augustus.events.EventAttackSlowdown | net.augustus.events.EventManager
+### events\listeners\MoveInputListener.java
+  net.augustus.events.EventManager | net.augustus.events.EventMoveInput | net.augustus.events.MoveInputStage
+### events\listeners\MoveListener.java
+  net.augustus.events.EventManager | net.augustus.events.EventMove | net.augustus.events.MoveEventType
+### events\listeners\RenderListener.java
+  net.augustus.events.EventManager | net.augustus.events.EventRender | net.augustus.events.RenderPassType
+### events\listeners\SlowDownListener.java
+  net.augustus.events.EventManager | net.augustus.events.EventSlowDown
+### events\listeners\StepListener.java
+  net.augustus.events.EventManager | net.augustus.events.EventStep | de.florianmichael.dietrichevents2.StateTypes
+### modules\Module.java
+  net.augustus.modules.misc.AugustusServer | net.augustus.modules.misc.RotationRecorder | net.augustus.modules.misc.RotationRenderer | net.augustus.modules.render.ClickGui | net.augustus.ui.notifications.NotificationLevel | net.augustus.utils.input.KeyboardInputUtil | net.augustus.font.CustomFontUtil | net.augustus.ClientManagers | net.augustus.utils.ChatUtil | net.augustus.settings.property.BooleanProperty | net.augustus.ui.notifications.NotificationManager | net.augustus.font.FontManager | net.augustus.settings.property.IntegerProperty | net.augustus.utils.render.ColorUtil | net.augustus.Augustus | net.augustus.events.EventManager | net.augustus.settings.options.NotificationCategoryOption | net.augustus.config.ModuleSettingsConfigSection | net.augustus.utils.animation.EasingType | net.augustus.utils.animation.AnimationUtil | net.augustus.settings.BooleanValue | net.augustus.utils.interfaces.MC
+### modules\modes\killaura\unoise3\MouseSimulationDelta.java
+  net.augustus.utils.math.Vec2d
+### modules\modes\killaura\unoise3\UNoise3AimMode.java
+  net.augustus.settings.IntervalNoiseSetting | net.augustus.settings.NoiseLayerSetting | net.augustus.settings.RangeSetting | net.augustus.settings.SettingVisibilityCondition | net.augustus.utils.math.MathStatisticsUtil | net.augustus.utils.math.Vec2d | net.augustus.utils.rotation.HitboxAngleUtil | net.augustus.utils.rotation.RotationUtil | net.augustus.settings.BooleanValue | net.augustus.settings.SettingGroup | net.augustus.settings.DoubleValue | net.augustus.utils.interfaces.MC
+### modules\modes\killaura\unoise3\UNoise3BestVecAimMode.java
+  net.augustus.utils.math.MathStatisticsUtil | net.augustus.settings.BooleanValue
+### modules\modes\killaura\unoise3\UNoise3CircleAimMode.java
+  net.augustus.settings.IntervalNoiseSetting | net.augustus.settings.NoiseLayerSetting | net.augustus.settings.VarianceNoiseSetting | net.augustus.utils.math.MathStatisticsUtil | net.augustus.utils.rotation.HitboxAngleUtil
+### modules\modes\killaura\unoise3\UNoise3EsoundAimMode.java
+  net.augustus.utils.math.DefaultRandomGenerator | net.augustus.utils.rotation.HitboxAngleUtil | net.augustus.settings.DoubleValue
+### modules\modes\killaura\unoise3\UNoise3FutureAimMode.java
+  net.augustus.settings.RandomizedRangeSettings
+### modules\modes\killaura\unoise3\UNoise3FutureIntervalAimMode.java
+  net.augustus.settings.RandomizedRangeSettings | net.augustus.settings.VarianceNoiseSetting | net.augustus.utils.rotation.HitboxAngleUtil | net.augustus.settings.SettingGroup
+### modules\modes\killaura\unoise3\UNoise3MidAimMode.java
+  net.augustus.utils.rotation.HitboxAngleUtil
+### modules\modes\killaura\unoise3\UNoise3MouseSimulator.java
+  net.augustus.settings.NoiseLayerBuilder | net.augustus.settings.NoiseLayerSetting | net.augustus.settings.RandomizedRangeSettings | net.augustus.settings.SettingVisibilityCondition | net.augustus.settings.VarianceNoiseSetting | net.augustus.utils.math.MathStatisticsUtil | net.augustus.utils.math.MutableDoubleRef | net.augustus.utils.math.Vec2d | net.augustus.utils.rotation.RotationOvershootController | net.augustus.settings.BooleanValue | net.augustus.settings.SettingGroup
+### modules\modes\killaura\unoise3\UNoise3MovementFilter.java
+  net.augustus.utils.BoundedHistoryList | net.augustus.utils.math.DoubleSampleWindow | net.augustus.utils.math.Vec2d | net.augustus.utils.rotation.EntityBoundsUtil | net.augustus.utils.rotation.HitboxAngleUtil | net.augustus.utils.rotation.RotationUtil | net.augustus.utils.simulation.PlayerTickSnapshot | net.augustus.utils.simulation.TrajectoryPredictionUtil | net.augustus.settings.DoubleValue | net.augustus.utils.interfaces.MC
+### modules\modes\killaura\unoise3\UNoise3NearestToAimGoalMode.java
+  net.augustus.utils.rotation.HitboxAngleUtil | net.augustus.settings.BooleanValue
+### modules\modes\killaura\unoise3\UNoise3NearestVecAimMode.java
+  net.augustus.settings.RandomizedRangeSettings | net.augustus.settings.SettingVisibilityCondition | net.augustus.utils.rotation.HitboxAngleUtil | net.augustus.settings.BooleanValue
+### modules\modes\killaura\unoise3\UNoise3NoiseAimMode.java
+  net.augustus.settings.NoiseLayerBuilder | net.augustus.settings.NoiseLayerSetting | net.augustus.settings.VarianceNoiseSetting | net.augustus.utils.rotation.HitboxAngleUtil | net.augustus.settings.SettingGroup
+### modules\modes\killaura\unoise3\UNoise3NoobAimMode.java
+  net.augustus.settings.RandomizedRangeSettings
+### modules\modes\killaura\unoise3\UNoise3PointAimMode.java
+  net.augustus.settings.VarianceNoiseSetting | net.augustus.utils.math.MathStatisticsUtil | net.augustus.settings.SettingGroup
+### modules\modes\killaura\unoise3\UNoise3PointSelector.java
+  net.augustus.ClientManagers | net.augustus.events.EventMoveInput | net.augustus.events.MoveInputStage | net.augustus.settings.NoiseLayerSetting | net.augustus.settings.RandomizedRangeSettings | net.augustus.settings.RangeSetting | net.augustus.settings.SettingVisibilityCondition | net.augustus.settings.VarianceNoiseSetting | net.augustus.utils.TuplePair | net.augustus.utils.math.Vec2d | net.augustus.utils.player.PlayerUtil | net.augustus.utils.rotation.EntityBoundsUtil | net.augustus.utils.rotation.HitboxAngleUtil | net.augustus.utils.rotation.RayTraceUtil | net.augustus.utils.rotation.Rotation | net.augustus.utils.rotation.RotationSilenceController | net.augustus.utils.rotation.RotationUtil | net.augustus.utils.simulation.EntityMotionSnapshot | net.augustus.utils.simulation.EntityMovementPredictor | net.augustus.utils.simulation.TrajectoryPredictionUtil | net.augustus.settings.BooleanValue | net.augustus.settings.SettingGroup | net.augustus.settings.DoubleValue
+### modules\modes\killaura\unoise3\UNoise3PredictionScheduler.java
+  net.augustus.settings.RandomizedRangeSettings
+### modules\modes\killaura\unoise3\UNoise3RandomForceTicker.java
+  net.augustus.settings.RandomizedRangeSettings | net.augustus.settings.SettingVisibilityCondition | net.augustus.settings.BooleanValue | net.augustus.settings.SettingGroup | net.augustus.utils.interfaces.MC
+### modules\modes\killaura\unoise3\UNoise3RandomPointAimMode.java
+  net.augustus.settings.SettingVisibilityCondition | net.augustus.utils.math.MathStatisticsUtil | net.augustus.utils.rotation.HitboxAngleUtil | net.augustus.settings.BooleanValue | net.augustus.settings.SettingGroup
+### modules\modes\killaura\unoise3\UNoise3RangeBasedAimMode.java
+  net.augustus.settings.RandomizedRangeSettings | net.augustus.utils.rotation.RayTraceUtil
+### modules\modes\killaura\unoise3\UNoise3RotationEngine.java
+  net.augustus.Augustus | net.augustus.ClientManagers | net.augustus.events.listeners.RenderListener | net.augustus.render.RenderUtil | net.augustus.settings.IntervalNoiseSetting | net.augustus.settings.RandomizedRangeSettings | net.augustus.settings.SettingVisibilityCondition | net.augustus.utils.AntiSamplerGuard | net.augustus.utils.ChatUtil | net.augustus.utils.math.MutableDoubleRef | net.augustus.utils.math.Vec2d | net.augustus.utils.rotation.DynamicAimController | net.augustus.utils.rotation.EntityBoundsUtil | net.augustus.utils.rotation.HitboxAngleUtil | net.augustus.utils.rotation.Rotation | net.augustus.settings.BooleanValue | net.augustus.settings.StringValue | net.augustus.settings.SettingGroup | net.augustus.settings.DoubleValue | net.augustus.utils.interfaces.MC
+### modules\modes\killaura\unoise3\UNoise3SettingContext.java
+  net.augustus.settings.SettingVisibilityCondition | net.augustus.modules.Module | net.augustus.settings.SettingGroup
+### settings\AbstractNoiseSetting.java
+  net.augustus.modules.Module
+### settings\BooleanValue.java
+  net.augustus.modules.Module | net.augustus.font.CustomFontUtil | net.augustus.ClientManagers | net.augustus.settings.property.BooleanProperty | net.augustus.font.FontManager | net.augustus.render.RenderUtil
+### settings\DoubleValue.java
+  net.augustus.modules.Module | net.augustus.clickgui.components.SliderComponent | net.augustus.clickgui.components.TextFieldComponent | net.augustus.utils.input.KeyboardInputUtil | net.augustus.font.CustomFontUtil | net.augustus.ClientManagers | net.augustus.settings.property.DoubleProperty | net.augustus.font.FontManager | net.augustus.utils.math.MathStatisticsUtil | net.augustus.render.RenderUtil | net.augustus.Augustus
+### settings\IntervalNoiseSetting.java
+  net.augustus.utils.math.MathStatisticsUtil | net.augustus.modules.Module
+### settings\NoiseLayerBuilder.java
+  net.augustus.modules.Module
+### settings\NoiseLayerSetting.java
+  net.augustus.utils.math.SimplexNoise | net.augustus.modules.Module
+### settings\RandomizedRangeSettings.java
+  net.augustus.ClientManagers | net.augustus.utils.math.DefaultRandomGenerator | net.augustus.utils.math.MathStatisticsUtil | net.augustus.utils.math.RandomNumberGenerator | net.augustus.utils.random.GeneralizedNormalSampler | net.augustus.modules.Module
+### settings\RangeSetting.java
+  net.augustus.font.CustomFontUtil | net.augustus.settings.property.DoubleProperty | net.augustus.utils.math.MathStatisticsUtil | net.augustus.modules.Module
+### settings\Setting.java
+  net.augustus.Augustus | net.augustus.ClientManagers | net.augustus.clickgui.MainClickGuiWindow | net.augustus.font.CustomFontUtil | net.augustus.font.FontManager | net.augustus.render.RenderUtil | net.augustus.modules.AbstractFeature | net.augustus.modules.Categorys | net.augustus.modules.Module | net.augustus.modules.misc.Dummy
+### settings\SettingComposite.java
+  net.augustus.utils.TuplePair
+### settings\SettingGroup.java
+  net.augustus.modules.Module | net.augustus.modules.misc.Debug | net.augustus.modules.misc.Dummy | net.augustus.font.CustomFontUtil | net.augustus.ClientManagers | net.augustus.utils.ChatUtil | net.augustus.settings.property.BooleanProperty | net.augustus.config.ClipboardConfigCodec | net.augustus.utils.audio.ClientSounds | net.augustus.render.RenderUtil | net.augustus.Augustus
+### settings\StringValue.java
+  net.augustus.modules.Module | net.augustus.font.CustomFontUtil | net.augustus.ClientManagers | net.augustus.font.FontManager | net.augustus.settings.property.StringProperty | net.augustus.render.RenderUtil
+### settings\VarianceNoiseSetting.java
+  net.augustus.modules.modes.killaura.unoise3.UNoise3SettingContext | net.augustus.modules.Module
+### settings\property\BooleanProperty.java
+  net.augustus.settings.property.codec.JsonPropertyCodec | net.augustus.utils.UnaryFunction | net.augustus.modules.FeatureBase
+### settings\property\DoubleProperty.java
+  net.augustus.settings.property.codec.JsonPropertyCodec | net.augustus.utils.UnaryFunction | net.augustus.modules.FeatureBase
+### settings\property\StringProperty.java
+  net.augustus.settings.property.codec.JsonPropertyCodec | net.augustus.utils.UnaryFunction | net.augustus.modules.FeatureBase
+### utils\AntiSamplerGuard.java
+  net.augustus.Augustus | net.augustus.utils.math.DefaultRandomGenerator | net.augustus.utils.random.DeterministicRandomProvider
+### utils\ChatUtil.java
+  net.augustus.Augustus | com.viaversion.viaversion.libs.mcstructs.text.TextComponent | com.viaversion.viaversion.libs.mcstructs.text.serializer.TextComponentSerializer | com.viaversion.viaversion.libs.mcstructs.text.stringformat.StringFormat | com.viaversion.viaversion.libs.mcstructs.text.stringformat.handling.ColorHandling | com.viaversion.viaversion.libs.mcstructs.text.stringformat.handling.DeserializerUnknownHandling | net.augustus.utils.interfaces.MC
+### utils\MoveUtil.java
+  net.augustus.Augustus | net.augustus.ClientManagers | net.augustus.events.EventMoveEntity | net.augustus.utils.interfaces.MC
+### utils\math\MathStatisticsUtil.java
+  net.augustus.modules.combat.killaura.HitVecCandidate
+### utils\math\Vec2d.java
+  net.augustus.utils.TimeHelper
+### utils\player\PlayerUtil.java
+  net.augustus.events.AttackSlowdownStage | net.augustus.events.EventAttackSlowdown | net.augustus.events.EventMove | net.augustus.events.EventMoveInput | net.augustus.events.EventSlowDown | net.augustus.events.EventStep | net.augustus.events.MoveEventType | net.augustus.events.MoveInputStage | net.augustus.events.listeners.AttackSlowdownListener | net.augustus.events.listeners.MoveListener | net.augustus.events.listeners.SlowDownListener | net.augustus.events.listeners.StepListener | net.augustus.utils.simulation.EntityMovementPredictor | net.augustus.utils.simulation.PlayerInputPredictor | net.augustus.utils.simulation.PlayerTickSnapshot | net.augustus.viaversion.ViaAugustus | de.florianmichael.dietrichevents2.StateTypes | net.augustus.settings.StringValue | net.augustus.utils.TimeHelper | net.augustus.utils.interfaces.MC
+### utils\random\DeterministicRandomProvider.java
+  net.augustus.utils.math.RandomNumberGenerator
+### utils\rotation\DynamicAimController.java
+  net.augustus.events.EventMoveInput | net.augustus.events.MoveInputStage | net.augustus.utils.BoundedHistoryList | net.augustus.utils.ChatUtil | net.augustus.utils.math.DoubleSampleWindow | net.augustus.utils.math.MathStatisticsUtil | net.augustus.utils.math.SimplexNoise | net.augustus.utils.math.Vec2d | net.augustus.utils.player.PlayerUtil | net.augustus.utils.simulation.EntityMotionSnapshot | net.augustus.utils.simulation.EntityMovementPredictor | net.augustus.utils.simulation.PlayerTickSnapshot | net.augustus.utils.interfaces.MC
+### utils\rotation\RayTraceUtil.java
+  net.augustus.utils.EntityCollidablePredicate | net.augustus.utils.TimeHelper | net.augustus.utils.interfaces.MC
+### utils\rotation\Rotation.java
+  net.augustus.utils.TimeHelper
+### utils\rotation\RotationOvershootController.java
+  net.augustus.modules.modes.killaura.unoise3.UNoise3SettingContext | net.augustus.settings.IntervalNoiseSetting | net.augustus.settings.NoiseLayerBuilder | net.augustus.settings.NoiseLayerSetting | net.augustus.settings.RandomizedRangeSettings | net.augustus.settings.SettingVisibilityCondition | net.augustus.utils.math.StatisticalSampleBuffer | net.augustus.settings.BooleanValue | net.augustus.settings.SettingGroup | net.augustus.settings.DoubleValue
+### utils\rotation\RotationSilenceController.java
+  net.augustus.modules.modes.killaura.unoise3.UNoise3SettingContext | net.augustus.settings.RandomizedRangeSettings | net.augustus.settings.SettingVisibilityCondition | net.augustus.settings.BooleanValue | net.augustus.settings.SettingGroup
+### utils\rotation\RotationUtil.java
+  net.augustus.Augustus | net.augustus.ClientManagers | net.augustus.ai.AiRotationPredictor | net.augustus.events.EventMoveInput | net.augustus.events.MoveInputStage | net.augustus.modules.modes.killaura.unoise3.UNoise3RotationEngine | net.augustus.settings.RandomizedRangeSettings | net.augustus.utils.AntiSamplerGuard | net.augustus.utils.combat.CombatOptimizationUtil | net.augustus.utils.math.DefaultRandomGenerator | net.augustus.utils.math.DoubleSampleWindow | net.augustus.utils.math.MathStatisticsUtil | net.augustus.utils.math.RandomNumberGenerator | net.augustus.utils.math.SimplexNoise | net.augustus.utils.math.Vec2d | net.augustus.utils.player.PlayerUtil | net.augustus.utils.simulation.EntityMovementPredictor | net.augustus.modules.latency.TimerRangeV2 | net.augustus.utils.TimeHelper | net.augustus.utils.interfaces.MC
+### utils\simulation\EntityMovementPredictor.java
+  net.augustus.utils.MoveUtil | net.augustus.viaversion.ViaAugustus | net.augustus.utils.interfaces.MC
+### utils\simulation\PlayerInputPredictor.java
+  net.augustus.utils.math.FastTrigTable | net.augustus.utils.interfaces.MC
+### utils\simulation\TrajectoryPredictionUtil.java
+  net.augustus.utils.player.PlayerUtil | net.augustus.utils.interfaces.MC
+### viaversion\ViaAugustus.java
+  net.augustus.viaversion.platform.ViaAugustusPlatform | net.augustus.viaversion.platform.ViaAugustusPlatformLoader | com.viaversion.viaaprilfools.ViaAprilFoolsPlatformImpl | com.viaversion.viabackwards.ViaBackwardsPlatformImpl | com.viaversion.viabackwards.protocol.v1_17to1_16_4.Protocol1_17To1_16_4 | com.viaversion.viarewind.ViaRewindPlatformImpl | com.viaversion.viaversion.ViaManagerImpl | com.viaversion.viaversion.api.Via | com.viaversion.viaversion.api.connection.UserConnection | com.viaversion.viaversion.api.protocol.version.ProtocolVersion | com.viaversion.viaversion.commands.ViaCommandHandler | com.viaversion.viaversion.platform.NoopInjector | com.viaversion.viaversion.platform.ViaChannelInitializer | com.viaversion.viaversion.platform.ViaDecodeHandler | com.viaversion.viaversion.platform.ViaEncodeHandler | com.viaversion.viaversion.protocols.v1_16_1to1_16_2.packet.ClientboundPackets1_16_2 | com.viaversion.viaversion.protocols.v1_16_1to1_16_2.packet.ServerboundPackets1_16_2 | com.viaversion.viaversion.protocols.v1_16_4to1_17.packet.ClientboundPackets1_17 | com.viaversion.viaversion.protocols.v1_16_4to1_17.packet.ServerboundPackets1_17 | net.raphimc.vialegacy.ViaLegacyPlatformImpl | net.raphimc.vialegacy.api.LegacyProtocolVersion | net.raphimc.vialegacy.netty.PreNettyLengthPrepender | net.raphimc.vialegacy.netty.PreNettyLengthRemover

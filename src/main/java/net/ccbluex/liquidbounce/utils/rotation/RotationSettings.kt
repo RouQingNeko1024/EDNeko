@@ -30,6 +30,10 @@ open class RotationSettings(owner: Module, generalApply: () -> Boolean = { true 
     open val shortStopDurationValue = intRange("ShortStopDuration", 1..2, 1..5) { simulateShortStop && generalApply() }
     open val strafeValue = boolean("Strafe", false) { rotationsActive && applyServerSide && generalApply() }
     open val strictValue = boolean("Strict", false) { strafeValue.isActive() && generalApply() }
+    open val followRandomizationStrafeValue = boolean(
+        "FollowRandomizationStrafe", true
+    ) { rotationsActive && applyServerSide && generalApply() }
+    val followRandomizationStrafe by followRandomizationStrafeValue
     open val keepRotationValue = boolean("KeepRotation", true) { rotationsActive && applyServerSide && generalApply() }
     open val resetTicksValue = int("ResetTicks", 1, 1..20) {
         rotationsActive && applyServerSide && generalApply()

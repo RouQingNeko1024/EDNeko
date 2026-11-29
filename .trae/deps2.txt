@@ -1,0 +1,149 @@
+﻿### BooleanValue                   4,388B  augDeps=6  \settings\BooleanValue.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### DoubleValue                   12,815B  augDeps=11  \settings\DoubleValue.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### StringValue                    7,723B  augDeps=6  \settings\StringValue.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### RangeSetting                  12,577B  augDeps=4  \settings\RangeSetting.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### RandomizedRangeSettings       21,565B  augDeps=6  \settings\RandomizedRangeSettings.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### IntervalNoiseSetting           3,352B  augDeps=2  \settings\IntervalNoiseSetting.java
+        import net.augustus.
+        import net.augustus.
+### NoiseLayerBuilder              2,616B  augDeps=1  \settings\NoiseLayerBuilder.java
+        import net.augustus.
+### NoiseLayerSetting              6,271B  augDeps=2  \settings\NoiseLayerSetting.java
+        import net.augustus.
+        import net.augustus.
+### VarianceNoiseSetting           3,579B  augDeps=2  \settings\VarianceNoiseSetting.java
+        import net.augustus.
+        import net.augustus.
+### SettingGroup                  16,593B  augDeps=11  \settings\SettingGroup.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### SettingVisibilityCondition       104B  augDeps=0  \settings\SettingVisibilityCondition.java
+### Vec2d                          2,146B  augDeps=1  \utils\math\Vec2d.java
+        import net.augustus.
+### MathStatisticsUtil            14,870B  augDeps=1  \utils\math\MathStatisticsUtil.java
+        import net.augustus.
+### MutableDoubleRef                 322B  augDeps=0  \utils\math\MutableDoubleRef.java
+### DoubleSampleWindow             6,116B  augDeps=0  \utils\math\DoubleSampleWindow.java
+### DefaultRandomGenerator         3,300B  augDeps=0  \utils\math\DefaultRandomGenerator.java
+### RandomNumberGenerator            570B  augDeps=0  \utils\math\RandomNumberGenerator.java
+### GeneralizedNormalSampler       1,458B  augDeps=0  \utils\random\GeneralizedNormalSampler.java
+### EntityMotionSnapshot             772B  augDeps=0  \utils\simulation\EntityMotionSnapshot.java
+### EntityMovementPredictor       92,361B  augDeps=3  \utils\simulation\EntityMovementPredictor.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### TrajectoryPredictionUtil       7,123B  augDeps=2  \utils\simulation\TrajectoryPredictionUtil.java
+        import net.augustus.
+        import net.augustus.
+### PlayerTickSnapshot             1,428B  augDeps=0  \utils\simulation\PlayerTickSnapshot.java
+### Rotation                       1,596B  augDeps=1  \utils\rotation\Rotation.java
+        import net.augustus.
+### DynamicAimController          31,867B  augDeps=13  \utils\rotation\DynamicAimController.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### EntityBoundsUtil               2,600B  augDeps=0  \utils\rotation\EntityBoundsUtil.java
+### HitboxAngleUtil                6,248B  augDeps=0  \utils\rotation\HitboxAngleUtil.java
+### RayTraceUtil                  19,463B  augDeps=3  \utils\rotation\RayTraceUtil.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### RotationSilenceController      6,308B  augDeps=5  \utils\rotation\RotationSilenceController.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### RotationOvershootController    4,477B  augDeps=10  \utils\rotation\RotationOvershootController.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### RotationUtil                 114,081B  augDeps=20  \utils\rotation\RotationUtil.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### AntiSamplerGuard               1,362B  augDeps=3  \utils\AntiSamplerGuard.java
+        import net.augustus.
+        import net.augustus.
+        import net.augustus.
+### ChatUtil                       2,205B  augDeps=2  \utils\ChatUtil.java
+        import net.augustus.
+        import net.augustus.
+### BoundedHistoryList             1,073B  augDeps=0  \utils\BoundedHistoryList.java
+### TuplePair                        346B  augDeps=0  \utils\TuplePair.java
